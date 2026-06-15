@@ -1,0 +1,16 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+
+registry:
+  cleanup_interval: "60s"
+
+health:
+  check_interval: "5s"
+  max_failures: 2
+  timeout: "5s"
+
+inference:
+  max_retries: 3
+  max_concurrent: 1000
+  timeout: "30s"
