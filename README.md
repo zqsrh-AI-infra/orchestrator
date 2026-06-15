@@ -1,16 +1,18 @@
 # ModelFlow Orchestrator
 
+高性能模型编排服务，作为 API 网关与多个 Rust 推理引擎之间的网关层。
+
 High-performance model orchestration service that acts as a gateway between API Gateway and multiple Rust-based inference engines.
 
-## Features
+## 特性 | Features
 
-- **Model Registry**: Thread-safe storage for model instances with dynamic registration
-- **Health Check**: Background health monitoring with automatic failover
-- **Load Balancing**: Least-request scheduling algorithm for optimal instance selection
-- **Inference Client**: HTTP client with retry logic and connection pooling
-- **Observability**: Prometheus metrics endpoint for monitoring
+- **模型注册中心 (Model Registry)**: 线程安全的模型实例存储，支持动态注册
+- **健康检查 (Health Check)**: 后台健康监控，自动故障转移
+- **负载均衡 (Load Balancing)**: 最小请求调度算法，优化实例选择
+- **推理客户端 (Inference Client)**: 带重试逻辑和连接池的 HTTP 客户端
+- **可观测性 (Observability)**: Prometheus 指标端点监控
 
-## Architecture
+## 架构 | Architecture
 
 ```
 ┌─────────────┐     ┌──────────────────┐     ┌─────────────────┐
@@ -24,21 +26,21 @@ High-performance model orchestration service that acts as a gateway between API 
                     └──────────────────┘
 ```
 
-## Quick Start
+## 快速开始 | Quick Start
 
-### Prerequisites
+### 前置要求 | Prerequisites
 
 - Go 1.25+
 - Docker & Docker Compose
 
-### Build
+### 构建 | Build
 
 ```bash
 go mod download
 go build -o orchestrator ./cmd/orchestrator
 ```
 
-### Run
+### 运行 | Run
 
 ```bash
 ./orchestrator
@@ -50,20 +52,20 @@ go build -o orchestrator ./cmd/orchestrator
 docker-compose up -d
 ```
 
-## API Endpoints
+## API 端点 | API Endpoints
 
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/health` | Health check |
-| GET | `/metrics` | Prometheus metrics |
-| POST | `/infer` | Run inference |
-| POST | `/internal/register` | Register model instance |
-| DELETE | `/internal/register/:id` | Unregister instance |
-| GET | `/internal/instances` | List all instances |
+| 方法 | 端点 | 描述 |
+|------|------|------|
+| GET | `/health` | 健康检查 |
+| GET | `/metrics` | Prometheus 指标 |
+| POST | `/infer` | 执行推理 |
+| POST | `/internal/register` | 注册模型实例 |
+| DELETE | `/internal/register/:id` | 注销实例 |
+| GET | `/internal/instances` | 列出所有实例 |
 
-## Configuration
+## 配置 | Configuration
 
-Configuration is managed via `config.yaml`:
+配置文件位于 `config.yaml`:
 
 ```yaml
 server:
@@ -81,17 +83,17 @@ inference:
   timeout: "30s"
 ```
 
-## Metrics
+## 指标 | Metrics
 
-| Metric | Type | Description |
-|--------|------|-------------|
-| `request_latency_seconds` | Histogram | Inference request latency |
-| `active_inference_tasks` | Gauge | Current active tasks |
-| `instance_error_total` | Counter | Instance error count |
-| `instance_healthy` | Gauge | Instance health status |
-| `registry_instances_total` | Gauge | Total registered instances |
+| 指标 | 类型 | 描述 |
+|------|------|------|
+| `request_latency_seconds` | Histogram | 推理请求延迟 |
+| `active_inference_tasks` | Gauge | 当前活动任务数 |
+| `instance_error_total` | Counter | 实例错误总数 |
+| `instance_healthy` | Gauge | 实例健康状态 |
+| `registry_instances_total` | Gauge | 已注册实例总数 |
 
-## Register an Instance
+## 注册实例 | Register an Instance
 
 ```bash
 curl -X POST http://localhost:8080/internal/register \
@@ -104,7 +106,7 @@ curl -X POST http://localhost:8080/internal/register \
   }'
 ```
 
-## Run Inference
+## 执行推理 | Run Inference
 
 ```bash
 curl -X POST http://localhost:8080/infer \
